@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Аружан ❤️</title>
 
+<!-- Подключаем красивый шрифт -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
 body {
   margin: 0;
   overflow: hidden;
-  font-family: 'Comic Sans MS', cursive;
+  font-family: 'Poppins', sans-serif;
   text-align: center;
   background: linear-gradient(135deg, #ff758c, #ff7eb3);
   color: white;
@@ -26,7 +29,7 @@ h1 {
 
 .name {
   font-size: 40px;
-  font-weight: bold;
+  font-weight: 600;
   color: #fff;
   text-shadow: 0 0 15px red;
 }
@@ -80,8 +83,9 @@ button {
   <button id="no">Нет 🙈</button>
 </div>
 
+<!-- Романтичная музыка -->
 <audio id="music" loop>
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -89,31 +93,31 @@ const noButton = document.getElementById("no");
 const yesButton = document.getElementById("yes");
 const music = document.getElementById("music");
 
-// Музыка запускается после первого нажатия (важно для телефона)
+// Музыка запускается после первого клика/касания (для телефона)
 document.body.addEventListener("click", function() {
   music.play();
 }, { once: true });
 
-// Убегающая кнопка (работает и на телефоне)
+// Убегающая кнопка "Нет" (работает и на ПК, и на телефоне)
 function moveButton() {
   noButton.style.left = Math.random() * (window.innerWidth - 100) + "px";
   noButton.style.top = Math.random() * (window.innerHeight - 50) + "px";
 }
-
 noButton.addEventListener("mouseover", moveButton);
 noButton.addEventListener("touchstart", moveButton);
 
+// Кнопка "Да"
 yesButton.addEventListener("click", function() {
   document.body.innerHTML = `
     <h1 style="margin-top:100px;font-size:28px;">
-      Ну всё, договорились 🤝❤️<br><br>
-      14 февраля — наше.<br><br>
-      Будет красиво.
+      Отличный выбор 😌❤️<br><br>
+      Аружан, 14 февраля официально наше.<br><br>
+      Готовься к лучшему свиданию 😉
     </h1>
   `;
 });
 
-// Сердечки
+// Летающие сердечки
 function createHeart() {
   const heart = document.createElement("div");
   heart.classList.add("heart");
@@ -121,10 +125,8 @@ function createHeart() {
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.fontSize = Math.random() * 20 + 15 + "px";
   document.body.appendChild(heart);
-
   setTimeout(() => heart.remove(), 6000);
 }
-
 setInterval(createHeart, 300);
 </script>
 
