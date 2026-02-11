@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Аружан ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+}
+
+.container {
+  padding: 20px;
+  margin-top: 80px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.name {
+  font-size: 40px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 15px red;
+}
+
+button {
+  font-size: 20px;
+  padding: 15px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 20px pink;
+}
+
+#yes:hover {
+  transform: scale(1.15);
+}
+
+#no {
+  background-color: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.8);
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="name">Аружан ❤️</div>
+  <h1>Пойдёшь со мной на свидание 14 февраля? 💌</h1>
+
+  <button id="yes">Дааа 💖</button>
+  <button id="no">Нет 🙈</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const music = document.getElementById("music");
+
+// Музыка запускается после первого нажатия (важно для телефона)
+document.body.addEventListener("click", function() {
+  music.play();
+}, { once: true });
+
+// Убегающая кнопка (работает и на телефоне)
+function moveButton() {
+  noButton.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noButton.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+noButton.addEventListener("mouseover", moveButton);
+noButton.addEventListener("touchstart", moveButton);
+
+yesButton.addEventListener("click", function() {
+  document.body.innerHTML = `
+    <h1 style="margin-top:100px;font-size:28px;">
+      Ну всё, договорились 🤝❤️<br><br>
+      14 февраля — наше.<br><br>
+      Будет красиво.
+    </h1>
+  `;
+});
+
+// Сердечки
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
